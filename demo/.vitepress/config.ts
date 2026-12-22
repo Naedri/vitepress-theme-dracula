@@ -6,6 +6,17 @@ export default defineConfig({
   title: "Dracula Demo",
   description: "Testing the Dracula and Alucard themes for VitePress",
   head: [["meta", { name: "color-scheme", content: "light dark" }]],
+  themeConfig: {
+    socialLinks: [
+      {
+        icon: "github",
+        link: "https://github.com/Naedri/vitepress-theme-dracula"
+      }
+    ],
+    footer: {
+      copyright: "License MIT"
+    }
+  },
   markdown: {
     theme: {
       light: "github-light",
