@@ -1,0 +1,216 @@
+/* Alucard light and Dracula dark palettes for VitePress. */
+
+:root {
+  color-scheme: light;
+  --dracula-bg: #fffbeb;
+  --dracula-current-line: #6c664b;
+  --dracula-selection: #cfcfde;
+  --dracula-foreground: #1f1f1f;
+  --dracula-comment: #6c664b;
+  --dracula-red: #cb3a2a;
+  --dracula-orange: #a34d14;
+  --dracula-yellow: #846e15;
+  --dracula-green: #14710a;
+  --dracula-cyan: #036a96;
+  --dracula-purple: #644ac9;
+  --dracula-pink: #a3144d;
+  --dracula-shade: var(--dracula-foreground);
+  --vp-c-white: var(--dracula-bg);
+  --vp-c-black: var(--dracula-foreground);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --dracula-bg: #282a36;
+  --dracula-current-line: #6272a4;
+  --dracula-selection: #44475a;
+  --dracula-foreground: #f8f8f2;
+  --dracula-comment: #6272a4;
+  --dracula-red: #ff5555;
+  --dracula-orange: #ffb86c;
+  --dracula-yellow: #f1fa8c;
+  --dracula-green: #50fa7b;
+  --dracula-cyan: #8be9fd;
+  --dracula-purple: #bd93f9;
+  --dracula-pink: #ff79c6;
+  --dracula-shade: var(--dracula-bg);
+  --vp-c-white: var(--dracula-foreground);
+  --vp-c-black: var(--dracula-bg);
+}
+
+:root,
+:root.dark {
+  accent-color: var(--dracula-purple);
+  scrollbar-color: var(--dracula-comment) var(--dracula-bg);
+
+  --vp-c-neutral: var(--dracula-foreground);
+  --vp-c-neutral-inverse: var(--dracula-bg);
+  --vp-c-sponsor: var(--dracula-pink);
+
+  --vp-c-bg: var(--dracula-bg);
+  --vp-c-bg-alt: var(--dracula-selection);
+  --vp-c-bg-elv: var(--dracula-selection);
+  --vp-c-bg-soft: var(--dracula-selection);
+
+  --vp-c-border: var(--dracula-selection);
+  --vp-c-divider: var(--dracula-selection);
+  --vp-c-gutter: var(--dracula-selection);
+
+  --vp-c-text-1: var(--dracula-foreground);
+  --vp-c-text-2: var(--dracula-comment);
+  --vp-c-text-3: var(--dracula-comment);
+
+  --vp-c-gray-1: var(--dracula-selection);
+  --vp-c-gray-2: var(--dracula-selection);
+  --vp-c-gray-3: var(--dracula-bg);
+  --vp-c-gray-soft: color-mix(
+    in srgb,
+    var(--dracula-selection) 14%,
+    transparent
+  );
+
+  --vp-c-indigo-1: var(--dracula-cyan);
+  --vp-c-indigo-2: color-mix(
+    in oklab,
+    var(--dracula-cyan) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-indigo-3: color-mix(
+    in oklab,
+    var(--dracula-cyan) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-indigo-soft: color-mix(in srgb, var(--dracula-cyan) 14%, transparent);
+
+  --vp-c-purple-1: var(--dracula-purple);
+  --vp-c-purple-2: color-mix(
+    in oklab,
+    var(--dracula-purple) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-purple-3: color-mix(
+    in oklab,
+    var(--dracula-purple) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-purple-soft: color-mix(
+    in srgb,
+    var(--dracula-purple) 14%,
+    transparent
+  );
+
+  --vp-c-green-1: var(--dracula-green);
+  --vp-c-green-2: color-mix(
+    in oklab,
+    var(--dracula-green) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-green-3: color-mix(
+    in oklab,
+    var(--dracula-green) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-green-soft: color-mix(in srgb, var(--dracula-green) 14%, transparent);
+
+  --vp-c-yellow-1: var(--dracula-yellow);
+  --vp-c-yellow-2: color-mix(
+    in oklab,
+    var(--dracula-yellow) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-yellow-3: color-mix(
+    in oklab,
+    var(--dracula-yellow) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-yellow-soft: color-mix(
+    in srgb,
+    var(--dracula-yellow) 14%,
+    transparent
+  );
+
+  --vp-c-orange-1: var(--dracula-orange);
+  --vp-c-orange-2: color-mix(
+    in oklab,
+    var(--dracula-orange) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-orange-3: color-mix(
+    in oklab,
+    var(--dracula-orange) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-orange-soft: color-mix(
+    in srgb,
+    var(--dracula-orange) 14%,
+    transparent
+  );
+
+  --vp-c-red-1: var(--dracula-red);
+  --vp-c-red-2: color-mix(
+    in oklab,
+    var(--dracula-red) 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-red-3: color-mix(
+    in oklab,
+    var(--dracula-red) 90%,
+    var(--dracula-shade)
+  );
+  --vp-c-red-soft: color-mix(in srgb, var(--dracula-red) 14%, transparent);
+
+  --vp-c-default-1: var(--vp-c-gray-1);
+  --vp-c-default-2: var(--vp-c-gray-2);
+  --vp-c-default-3: var(--vp-c-gray-3);
+  --vp-c-default-soft: var(--vp-c-gray-soft);
+
+  --vp-c-brand-1: var(--vp-c-purple-1);
+  --vp-c-brand-2: var(--vp-c-purple-2);
+  --vp-c-brand-3: var(--vp-c-purple-3);
+  --vp-c-brand-soft: var(--vp-c-purple-soft);
+  --vp-c-brand: var(--vp-c-brand-1);
+
+  --vp-button-brand-text: var(--dracula-bg);
+  --vp-button-brand-hover-text: var(--dracula-bg);
+  --vp-button-brand-active-text: var(--dracula-bg);
+
+  --vp-badge-tip-bg: var(--vp-c-brand-soft);
+  --vp-custom-block-info-bg: var(--vp-c-indigo-soft);
+  --vp-custom-block-info-code-bg: var(--vp-c-indigo-soft);
+  --vp-custom-block-note-bg: var(--vp-c-brand-soft);
+  --vp-custom-block-note-code-bg: var(--vp-c-brand-soft);
+  --vp-custom-block-details-bg: var(--vp-c-gray-soft);
+  --vp-custom-block-details-code-bg: var(--vp-c-gray-soft);
+
+  --vp-code-line-highlight-color: color-mix(
+    in srgb,
+    var(--dracula-current-line) 14%,
+    transparent
+  );
+}
+
+::selection {
+  background: var(--dracula-selection);
+  color: var(--dracula-foreground);
+}
+
+@media (forced-colors: active) {
+  :root,
+  :root.dark {
+    --vp-c-bg: Canvas;
+    --vp-c-bg-alt: Canvas;
+    --vp-c-bg-elv: Canvas;
+    --vp-c-bg-soft: Canvas;
+    --vp-c-text-1: CanvasText;
+    --vp-c-text-2: CanvasText;
+    --vp-c-text-3: GrayText;
+    --vp-c-border: CanvasText;
+    --vp-c-divider: CanvasText;
+    --vp-c-gutter: CanvasText;
+  }
+
+  ::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

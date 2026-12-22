@@ -33,7 +33,7 @@ class Vampire {
 
 // ...there was a guy named Vlad
 
-const Dracula: VampireProps = new Vampire({
+const Dracula = new Vampire({
   location: "Transylvania",
   birthDate: 1428,
   deathDate: 1476,
