@@ -1,32 +1,50 @@
-# Dracula for [Foobar](https://foobar.com)
+# Dracula and Alucard for VitePress
 
-> A dark theme for [Foobar](https://foobar.com).
+A VitePress theme with a dark Dracula interface and a light Alucard interface. The switch uses the `.dark` class already managed by VitePress.
 
-![Screenshot](./screenshot.png)
+## Installation
 
-## Install
+```bash
+npm install vitepress-theme-dracula
+```
 
-All instructions can be found at [draculatheme.com/foobar](https://draculatheme.com/foobar).
+## Usage
 
-## Team
+In `.vitepress/theme/index.ts`:
 
-This theme is maintained by the following person(s) and a bunch of [awesome contributors](https://github.com/dracula/foobar/graphs/contributors).
+```ts
+import DefaultTheme from "vitepress/theme";
+import "vitepress-theme-dracula/theme/dracula.css";
 
-| [![Zeno Rocha](https://github.com/zenorocha.png?size=100)](https://github.com/zenorocha) | [![Lucas de França](https://github.com/luxonauta.png?size=100)](https://github.com/luxonauta) |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Zeno Rocha](https://github.com/zenorocha)                                               | [Lucas de França](https://github.com/luxonauta)                                               |
+export default DefaultTheme;
+```
 
-## Community
+In `.vitepress/config.mts`:
 
-Join thousands of vampires using Dracula Theme around the world 🦇
+```ts
+import { defineConfig } from "vitepress";
 
-- [X (Twitter)](https://x.com/draculatheme) and [Instagram](https://www.instagram.com/draculatheme) - Follow for tips, news, and fun.
-- [Discord](https://draculatheme.com/discord-invite) - Hang out and chat with the rest of the clan.
-- [GitHub Discussions](https://github.com/dracula/dracula-theme/discussions) - Ask questions and discuss issues.
+export default defineConfig({
+  head: [["meta", { name: "color-scheme", content: "light dark" }]],
+  markdown: {
+    theme: {
+      light: "github-light",
+      dark: "dracula"
+    }
+  }
+});
+```
 
-## Dracula PRO
+Alucard is applied to the interface. Shiki does not provide an Alucard theme: `github-light` is used in light mode as the default fallback, not as the closest Shiki theme to Alucard. Code syntax highlighting uses `dracula` in dark mode.
 
-[![Dracula PRO](./.github/dracula-pro.png)](https://draculatheme.com/pro)
+## Palettes
+
+- Dark: Dracula (`#282A36`, `#F8F8F2`, `#BD93F9`, etc.).
+- Light: Alucard (`#FFFBEB`, `#1F1F1F`, `#644AC9`, etc.).
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) to install the dependencies, validate the package, and propose a change.
 
 ## License
 

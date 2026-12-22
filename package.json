@@ -1,0 +1,46 @@
+{
+  "name": "vitepress-theme-dracula",
+  "version": "0.1.0",
+  "description": "Dracula dark and Alucard light theme for VitePress",
+  "keywords": [
+    "alucard",
+    "dracula",
+    "theme",
+    "vitepress"
+  ],
+  "license": "MIT",
+  "files": [
+    "theme/"
+  ],
+  "type": "module",
+  "scripts": {
+    "demo": "vitepress dev demo",
+    "build": "vitepress build demo",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "prepare": "simple-git-hooks"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "lint-staged": "^15.5.2",
+    "oxfmt": "^0.83.0",
+    "simple-git-hooks": "^2.14.0",
+    "vitepress": "^1.3.4"
+  },
+  "peerDependencies": {
+    "vitepress": "^1.0.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged",
+    "pre-push": "pnpm run format:check"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue}": [
+      "oxfmt --write"
+    ],
+    "*.{md,json,css,html,yml,yaml}": [
+      "oxfmt --write"
+    ]
+  },
+  "packageManager": "pnpm@12.11.2"
+}

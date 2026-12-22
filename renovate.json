@@ -1,0 +1,1 @@
+{ "extends": ["github>naedri/renovate-config//default.json"] }
