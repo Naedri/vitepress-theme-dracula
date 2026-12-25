@@ -1,10 +1,54 @@
 # Dracula Theme Demo
 
-This page lets you verify the dark Dracula and light Alucard themes. Use the VitePress appearance switch to toggle between them.
+This page shows everything the theme can render. Use the VitePress appearance switch to toggle between the dark Dracula and light Alucard palettes.
 
-## Syntax Highlighting
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 
-The code block below should use the Dracula theme in dark mode:
+## Markdown
+
+### Text and inline styles
+
+Lorem ipsum dolor **bold text**, _italic text_, _**bold and italic**_, ~~strikethrough~~, and `inline code` like `const theme = "dracula"`.
+
+Links: [external link to VitePress](https://vitepress.dev/), <https://vitepress.dev/>, and an [internal anchor](#vitepress).
+
+### Headings
+
+The section titles on this page are h2 and h3 headings; the page title is h1.
+
+#### Heading level 4
+
+##### Heading level 5
+
+###### Heading level 6
+
+### Lists
+
+Lorem ipsum dolor sit amet:
+
+- Lorem ipsum dolor sit amet
+- Consectetur adipiscing elit
+  - Nested item, sed do eiusmod
+  - Nested item, tempor incididunt
+- Ut labore et dolore magna aliqua
+
+1. First ordered item
+2. Second ordered item
+3. Third ordered item
+
+### Images
+
+![Dracula palette](/demo-image.svg)
+
+### Blockquotes
+
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+>
+> > Nested blockquote, sed do eiusmod tempor.
+
+### Code
+
+Inline code: `npm install vitepress-theme-dracula`.
 
 ```js{4}
 export default {
@@ -16,33 +60,78 @@ export default {
 }
 ```
 
-## Custom Containers
+```bash
+npm install vitepress-theme-dracula
+pnpm demo
+```
+
+```diff
++ const theme = "dracula"
+- const theme = "default"
+```
+
+### Tables
+
+| Element     | Example                             | Description |
+| ----------- | ----------------------------------- | ----------- |
+| Inline code | `const theme = "dracula"`           | Code span   |
+| Link        | [VitePress](https://vitepress.dev/) | External    |
+| Bold        | **orange**                          | Strong text |
+
+### Horizontal rule
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+---
+
+## VitePress
+
+### Custom containers
 
 ::: info
-This is an info box.
+Lorem ipsum info container, sed do eiusmod tempor incididunt.
 :::
 
 ::: tip
-This is a tip.
+Lorem ipsum tip container, ut labore et dolore magna aliqua.
 :::
 
 ::: warning
-This is a warning.
+Lorem ipsum warning container, quis nostrud exercitation ullamco.
 :::
 
 ::: danger
-This is a dangerous warning.
+Lorem ipsum danger container, laboris nisi ut aliquip ex ea commodo.
 :::
 
 ::: details
-This is a details block.
+Lorem ipsum details container, Duis aute irure dolor in reprehenderit.
 :::
 
-## Markdown Elements
+::: info Custom title
+Containers accept a custom title.
+:::
 
-| Element     | Example                                           |
-| ----------- | ------------------------------------------------- |
-| Inline code | `const theme = "dracula"`                         |
-| Link        | [VitePress documentation](https://vitepress.dev/) |
+::: details Custom summary
+Details containers accept a custom summary too.
+:::
 
-> Quote text. Text, links, tables, and containers should remain readable in both themes.
+### Code groups
+
+::: code-group
+
+```js [Config]
+export default { theme: "dracula" };
+```
+
+```bash [Terminal]
+pnpm demo
+```
+
+:::
+
+### Importing code snippets
+
+The snippet below is imported with `<<< @/snippets/example.js`:
+
+<<< @/snippets/example.js

@@ -187,6 +187,68 @@
     var(--dracula-current-line) 14%,
     transparent
   );
+
+  /* Code colors, as in the Obsidian theme: foreground text on the
+     selection background for inline code, page background for blocks. */
+  --vp-code-color: var(--dracula-foreground);
+  --vp-code-bg: var(--dracula-selection);
+  --vp-code-link-color: var(--dracula-pink);
+  --vp-code-link-hover-color: var(--dracula-cyan);
+  --vp-code-block-color: var(--dracula-foreground);
+  --vp-code-block-bg: var(--dracula-bg);
+}
+
+/* Content styles aligned with the Obsidian Dracula theme. */
+
+.vp-doc h1 {
+  color: var(--dracula-purple);
+}
+
+.vp-doc h2 {
+  color: var(--dracula-orange);
+}
+
+.vp-doc h3 {
+  color: var(--dracula-green);
+}
+
+.vp-doc h4 {
+  color: var(--dracula-red);
+}
+
+.vp-doc h5 {
+  color: var(--dracula-yellow);
+}
+
+.vp-doc h6 {
+  color: var(--dracula-purple);
+}
+
+.vp-doc strong {
+  color: var(--dracula-orange);
+}
+
+.vp-doc em {
+  color: var(--dracula-green);
+}
+
+.vp-doc a {
+  color: var(--dracula-pink);
+}
+
+.vp-doc a:hover {
+  color: var(--dracula-cyan);
+}
+
+.vp-doc a[href^="http"] {
+  color: var(--dracula-cyan);
+  font-style: italic;
+}
+
+.vp-doc blockquote {
+  color: var(--dracula-green);
+  font-style: italic;
+  border-left-color: var(--dracula-comment);
 }
 
 ::selection {
