@@ -14,6 +14,10 @@
     "shiki/"
   ],
   "type": "module",
+  "exports": {
+    "./theme/*": "./theme/*",
+    "./shiki/*": "./shiki/*"
+  },
   "scripts": {
     "demo": "vitepress dev demo",
     "build": "vitepress build demo && tsc -p demo/tsconfig.json --noEmit",

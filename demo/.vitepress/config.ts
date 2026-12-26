@@ -1,6 +1,6 @@
 import process from "node:process";
 import { defineConfig } from "vitepress";
-import alucard from "../../shiki/alucard.json";
+import alucard from "vitepress-theme-dracula/shiki/alucard.json" with { type: "json" };
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
