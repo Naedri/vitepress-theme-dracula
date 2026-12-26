@@ -27,16 +27,20 @@
     "./shiki/*": "./shiki/*"
   },
   "scripts": {
-    "demo": "vitepress dev demo",
-    "build": "vitepress build demo && tsc -p demo/tsconfig.json --noEmit",
+    "demo": "npm run build:css && concurrently -n sass,vitepress -c yellow,blue \"npm run watch:css\" \"vitepress dev demo\"",
+    "build:css": "sass theme/src:theme --style=expanded --no-source-map",
+    "watch:css": "sass theme/src:theme --style=expanded --no-source-map --watch",
+    "build": "npm run build:css && vitepress build demo && tsc -p demo/tsconfig.json --noEmit",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "prepare": "simple-git-hooks"
+    "prepare": "npm run build:css && simple-git-hooks"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "concurrently": "^10.1.0",
     "lint-staged": "^15.5.2",
     "oxfmt": "^0.83.0",
+    "sass": "^2.3.0",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4"
@@ -52,7 +56,7 @@
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue}": [
       "oxfmt --write"
     ],
-    "*.{md,json,css,html,yml,yaml}": [
+    "*.{md,json,css,scss,html,yml,yaml}": [
       "oxfmt --write"
     ]
   },

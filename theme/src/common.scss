@@ -1,5 +1,20 @@
 /* Shared VitePress styles for Alucard and Dracula. */
 
+// Generates the 1/2/3/soft tier for one semantic color family.
+// -2 and -3 are both blended in oklab for perceptually even steps;
+// -soft stays in srgb because mixing toward `transparent` in oklab
+// can skew hue as the percentage changes.
+@mixin vp-color-family($name, $color) {
+  --vp-c-#{$name}-1: #{$color};
+  --vp-c-#{$name}-2: color-mix(
+    in oklab,
+    #{$color} 85%,
+    var(--dracula-foreground)
+  );
+  --vp-c-#{$name}-3: color-mix(in oklab, #{$color} 90%, var(--dracula-shade));
+  --vp-c-#{$name}-soft: color-mix(in srgb, #{$color} 14%, transparent);
+}
+
 :root,
 :root.dark {
   accent-color: var(--dracula-purple);
@@ -19,8 +34,8 @@
   --vp-c-gutter: var(--dracula-selection);
 
   --vp-c-text-1: var(--dracula-foreground);
-  --vp-c-text-2: var(--dracula-comment);
-  --vp-c-text-3: var(--dracula-comment);
+  --vp-c-text-2: var(--dracula-foreground);
+  --vp-c-text-3: var(--dracula-current-line);
 
   --vp-c-gray-1: var(--dracula-selection);
   --vp-c-gray-2: var(--dracula-selection);
@@ -31,95 +46,14 @@
     transparent
   );
 
-  --vp-c-indigo-1: var(--dracula-cyan);
-  --vp-c-indigo-2: color-mix(
-    in oklab,
-    var(--dracula-cyan) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-indigo-3: color-mix(
-    in oklab,
-    var(--dracula-cyan) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-indigo-soft: color-mix(in srgb, var(--dracula-cyan) 14%, transparent);
-
-  --vp-c-purple-1: var(--dracula-purple);
-  --vp-c-purple-2: color-mix(
-    in oklab,
-    var(--dracula-purple) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-purple-3: color-mix(
-    in oklab,
-    var(--dracula-purple) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-purple-soft: color-mix(
-    in srgb,
-    var(--dracula-purple) 14%,
-    transparent
-  );
-
-  --vp-c-green-1: var(--dracula-green);
-  --vp-c-green-2: color-mix(
-    in oklab,
-    var(--dracula-green) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-green-3: color-mix(
-    in oklab,
-    var(--dracula-green) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-green-soft: color-mix(in srgb, var(--dracula-green) 14%, transparent);
-
-  --vp-c-yellow-1: var(--dracula-yellow);
-  --vp-c-yellow-2: color-mix(
-    in oklab,
-    var(--dracula-yellow) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-yellow-3: color-mix(
-    in oklab,
-    var(--dracula-yellow) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-yellow-soft: color-mix(
-    in srgb,
-    var(--dracula-yellow) 14%,
-    transparent
-  );
-
-  --vp-c-orange-1: var(--dracula-orange);
-  --vp-c-orange-2: color-mix(
-    in oklab,
-    var(--dracula-orange) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-orange-3: color-mix(
-    in oklab,
-    var(--dracula-orange) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-orange-soft: color-mix(
-    in srgb,
-    var(--dracula-orange) 14%,
-    transparent
-  );
-
-  --vp-c-red-1: var(--dracula-red);
-  --vp-c-red-2: color-mix(
-    in oklab,
-    var(--dracula-red) 85%,
-    var(--dracula-foreground)
-  );
-  --vp-c-red-3: color-mix(
-    in oklab,
-    var(--dracula-red) 90%,
-    var(--dracula-shade)
-  );
-  --vp-c-red-soft: color-mix(in srgb, var(--dracula-red) 14%, transparent);
+  // `indigo` has no true match in Dracula/Alucard, so it stands in on cyan —
+  // kept from the original file, not a side effect of the mixin.
+  @include vp-color-family("indigo", var(--dracula-cyan));
+  @include vp-color-family("purple", var(--dracula-purple));
+  @include vp-color-family("green", var(--dracula-green));
+  @include vp-color-family("yellow", var(--dracula-yellow));
+  @include vp-color-family("orange", var(--dracula-orange));
+  @include vp-color-family("red", var(--dracula-red));
 
   --vp-c-default-1: var(--vp-c-gray-1);
   --vp-c-default-2: var(--vp-c-gray-2);
@@ -132,11 +66,20 @@
   --vp-c-brand-soft: var(--vp-c-purple-soft);
   --vp-c-brand: var(--vp-c-brand-1);
 
+  /* Semantic callout colors */
+  --vp-c-tip-soft: var(--vp-c-green-soft);
+  --vp-c-warning-soft: var(--vp-c-yellow-soft);
+  --vp-c-danger-soft: var(--vp-c-red-soft);
+  --vp-c-caution-soft: var(--vp-c-red-soft);
+  --vp-c-important-soft: var(--vp-c-purple-soft);
+
   --vp-button-brand-text: var(--dracula-bg);
   --vp-button-brand-hover-text: var(--dracula-bg);
   --vp-button-brand-active-text: var(--dracula-bg);
 
   --vp-badge-tip-bg: var(--vp-c-brand-soft);
+  --vp-icon-copy: var(--dracula-icon-copy);
+  --vp-icon-copied: var(--dracula-icon-copied);
   --vp-custom-block-info-bg: var(--vp-c-indigo-soft);
   --vp-custom-block-info-code-bg: var(--vp-c-indigo-soft);
   --vp-custom-block-note-bg: var(--vp-c-brand-soft);
@@ -162,84 +105,36 @@
 
 /* Content and home styles aligned with the Obsidian Dracula theme. */
 
-:is(.vp-doc, .VPHome) h1 {
+h1 {
   color: var(--dracula-purple);
 }
-
-:is(.vp-doc, .VPHome) h2 {
+h2 {
   color: var(--dracula-orange);
 }
-
-:is(.vp-doc, .VPHome) h3 {
+h3 {
   color: var(--dracula-green);
 }
-
-:is(.vp-doc, .VPHome) h4 {
+h4 {
   color: var(--dracula-red);
 }
-
-:is(.vp-doc, .VPHome) h5 {
+h5 {
   color: var(--dracula-yellow);
 }
-
-:is(.vp-doc, .VPHome) h6 {
+h6 {
   color: var(--dracula-purple);
 }
 
-:is(.vp-doc, .VPHome) strong {
+strong {
   color: var(--dracula-orange);
 }
-
-:is(.vp-doc, .VPHome) em {
+em {
   color: var(--dracula-green);
 }
 
-:is(.vp-doc, .VPHome) a:not(.VPButton, .VPFeature) {
-  color: var(--dracula-pink);
-}
-
-:is(.vp-doc, .VPHome) a:not(.VPButton, .VPFeature):hover {
-  color: var(--dracula-cyan);
-}
-
-:is(.vp-doc, .VPHome) a[href^="http"]:not(.VPButton, .VPFeature) {
-  color: var(--dracula-cyan);
-  font-style: italic;
-}
-
-:is(.vp-doc, .VPHome) blockquote {
+blockquote {
   color: var(--dracula-green);
   font-style: italic;
   border-left-color: var(--dracula-comment);
-}
-
-.VPHome .VPHero {
-  --vp-home-hero-name-color: var(--dracula-purple);
-}
-
-.VPHome .VPHero .heading {
-  color: var(--dracula-purple);
-}
-
-.VPHome .VPHero .heading .text,
-.VPHome .VPHero .tagline {
-  color: var(--dracula-foreground);
-}
-
-.VPHome .VPFeature {
-  background-color: var(--dracula-selection);
-}
-
-.VPHome .VPFeature .box .icon {
-  background-color: inherit;
-}
-
-.VPHome .VPFeature .box .title {
-  color: var(--dracula-purple);
-}
-
-.VPHome .VPFeature .box .details {
-  color: var(--dracula-foreground);
 }
 
 ::selection {
