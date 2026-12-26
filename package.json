@@ -16,7 +16,7 @@
   "type": "module",
   "scripts": {
     "demo": "vitepress dev demo",
-    "build": "vitepress build demo && tsc -p tsconfig.json --noEmit",
+    "build": "vitepress build demo && tsc -p demo/tsconfig.json --noEmit",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "prepare": "simple-git-hooks"
