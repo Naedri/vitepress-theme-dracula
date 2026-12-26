@@ -16,7 +16,7 @@ For code syntax highlighting :
 
 ## Demo
 
-![screenshot.png](./screenshot.png)
+![01-homepage-dark.png](./screenshot/01-homepage-dark.png)
 
 [Dracula Theme Demo](https://naedri.github.io/vitepress-theme-dracula/)
 
