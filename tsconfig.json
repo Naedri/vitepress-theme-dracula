@@ -5,7 +5,12 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "strict": true
+    "strict": true,
+    "types": ["vitepress/client", "node"]
   },
-  "include": ["demo/.vitepress/**/*.ts"]
+  "include": [
+    "demo/.vitepress/**/*.ts",
+    "playwright.config.ts",
+    "scripts/**/*.ts"
+  ]
 }

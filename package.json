@@ -33,9 +33,11 @@
     "build": "npm run build:css && vitepress build demo && tsc -p demo/tsconfig.json --noEmit",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "prepare": "npm run build:css && simple-git-hooks"
+    "prepare": "npm run build:css && simple-git-hooks",
+    "screenshots": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.57.0",
     "@types/node": "^22.20.8",
     "concurrently": "^10.1.0",
     "lint-staged": "^15.5.2",
