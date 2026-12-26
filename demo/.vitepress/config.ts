@@ -1,5 +1,6 @@
 import process from "node:process";
 import { defineConfig } from "vitepress";
+import alucard from "../../shiki/alucard.json";
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
@@ -19,7 +20,11 @@ export default defineConfig({
   },
   markdown: {
     theme: {
-      light: "github-light",
+      light: {
+        ...alucard,
+        type: "light" as const,
+        settings: alucard.tokenColors
+      },
       dark: "dracula"
     }
   }

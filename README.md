@@ -4,10 +4,15 @@ A VitePress theme with a dark Dracula interface and a light Alucard interface. T
 
 ## Palettes
 
+For main content:
+
 - Dark: Dracula (`#282A36`, `#F8F8F2`, `#BD93F9`, etc.).
 - Light: Alucard (`#FFFBEB`, `#1F1F1F`, `#644AC9`, etc.).
 
-Alucard is applied to the interface. Shiki does not provide an Alucard theme: `github-light` is used in light mode as the default fallback, not as the closest Shiki theme to Alucard. Code syntax highlighting uses `dracula` in dark mode.
+For code syntax highlighting :
+
+- Dark: Shiki default builtin [`dracula.json`](https://github.com/shikijs/textmate-grammars-themes/blob/main/packages/tm-themes/themes/dracula.json) theme
+- Dark: Custom [`alucard.json`](./shiki/alucard.json) theme
 
 ## Demo
 
