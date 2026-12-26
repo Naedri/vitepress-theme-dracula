@@ -8,6 +8,8 @@ export default defineConfig({
   description: "Testing the Dracula and Alucard themes for VitePress",
   head: [["meta", { name: "color-scheme", content: "light dark" }]],
   themeConfig: {
+    // https://vitepress.dev/reference/default-theme-config
+    logo: "/logo.svg",
     socialLinks: [
       {
         icon: "github",
