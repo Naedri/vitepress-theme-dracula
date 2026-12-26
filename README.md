@@ -11,14 +11,14 @@ For main content:
 
 For code syntax highlighting :
 
-- Dark: Shiki default builtin [`dracula.json`](https://github.com/shikijs/textmate-grammars-themes/blob/main/packages/tm-themes/themes/dracula.json) theme
-- Dark: Custom [`alucard.json`](./shiki/alucard.json) theme
+- Dark: Shiki default builtin [`dracula.json`](https://github.com/shikijs/textmate-grammars-themes/blob/main/packages/tm-themes/themes/dracula.json) theme.
+- Dark: Shiki Custom [`alucard.json`](./shiki/alucard.json) theme.
 
 ## Demo
 
 ![screenshot.png](./screenshot.png)
 
-[Dracula Theme Demo Dracula Demo](https://naedri.github.io/vitepress-theme-dracula/)
+[Dracula Theme Demo](https://naedri.github.io/vitepress-theme-dracula/)
 
 ## Installation and Usage
 
