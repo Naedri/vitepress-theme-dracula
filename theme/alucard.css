@@ -3,6 +3,7 @@
 :root {
   color-scheme: light;
   --dracula-bg: #fffbeb;
+  --dracula-code-bg: #cfcfde;
   --dracula-current-line: #6c664b;
   --dracula-selection: #cfcfde;
   --dracula-foreground: #1f1f1f;

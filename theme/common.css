@@ -151,13 +151,13 @@
   );
 
   /* Code colors, as in the Obsidian theme: foreground text on the
-     selection background for inline code, page background for blocks. */
+     selection background for inline code, dedicated background for blocks. */
   --vp-code-color: var(--dracula-foreground);
   --vp-code-bg: var(--dracula-selection);
   --vp-code-link-color: var(--dracula-pink);
   --vp-code-link-hover-color: var(--dracula-cyan);
   --vp-code-block-color: var(--dracula-foreground);
-  --vp-code-block-bg: var(--dracula-bg);
+  --vp-code-block-bg: var(--dracula-code-bg);
 }
 
 /* Content styles aligned with the Obsidian Dracula theme. */
