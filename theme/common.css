@@ -160,57 +160,86 @@
   --vp-code-block-bg: var(--dracula-code-bg);
 }
 
-/* Content styles aligned with the Obsidian Dracula theme. */
+/* Content and home styles aligned with the Obsidian Dracula theme. */
 
-.vp-doc h1 {
+:is(.vp-doc, .VPHome) h1 {
   color: var(--dracula-purple);
 }
 
-.vp-doc h2 {
+:is(.vp-doc, .VPHome) h2 {
   color: var(--dracula-orange);
 }
 
-.vp-doc h3 {
+:is(.vp-doc, .VPHome) h3 {
   color: var(--dracula-green);
 }
 
-.vp-doc h4 {
+:is(.vp-doc, .VPHome) h4 {
   color: var(--dracula-red);
 }
 
-.vp-doc h5 {
+:is(.vp-doc, .VPHome) h5 {
   color: var(--dracula-yellow);
 }
 
-.vp-doc h6 {
+:is(.vp-doc, .VPHome) h6 {
   color: var(--dracula-purple);
 }
 
-.vp-doc strong {
+:is(.vp-doc, .VPHome) strong {
   color: var(--dracula-orange);
 }
 
-.vp-doc em {
+:is(.vp-doc, .VPHome) em {
   color: var(--dracula-green);
 }
 
-.vp-doc a {
+:is(.vp-doc, .VPHome) a:not(.VPButton, .VPFeature) {
   color: var(--dracula-pink);
 }
 
-.vp-doc a:hover {
+:is(.vp-doc, .VPHome) a:not(.VPButton, .VPFeature):hover {
   color: var(--dracula-cyan);
 }
 
-.vp-doc a[href^="http"] {
+:is(.vp-doc, .VPHome) a[href^="http"]:not(.VPButton, .VPFeature) {
   color: var(--dracula-cyan);
   font-style: italic;
 }
 
-.vp-doc blockquote {
+:is(.vp-doc, .VPHome) blockquote {
   color: var(--dracula-green);
   font-style: italic;
   border-left-color: var(--dracula-comment);
+}
+
+.VPHome .VPHero {
+  --vp-home-hero-name-color: var(--dracula-purple);
+}
+
+.VPHome .VPHero .heading {
+  color: var(--dracula-purple);
+}
+
+.VPHome .VPHero .heading .text,
+.VPHome .VPHero .tagline {
+  color: var(--dracula-foreground);
+}
+
+.VPHome .VPFeature {
+  background-color: var(--dracula-selection);
+}
+
+.VPHome .VPFeature .box .icon {
+  background-color: inherit;
+}
+
+.VPHome .VPFeature .box .title {
+  color: var(--dracula-purple);
+}
+
+.VPHome .VPFeature .box .details {
+  color: var(--dracula-foreground);
 }
 
 ::selection {
