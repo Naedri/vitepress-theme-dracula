@@ -1,9 +1,13 @@
 /* Shared VitePress styles for Alucard and Dracula. */
 
-// Generates the 1/2/3/soft tier for one semantic color family.
-// -2 and -3 are both blended in oklab for perceptually even steps;
-// -soft stays in srgb because mixing toward `transparent` in oklab
-// can skew hue as the percentage changes.
+// Color-mix space used across these mixins:
+// - oklab: perceptually even steps between two solid colors
+// - srgb: avoids oklab's hue skew when blending toward `transparent`
+
+// vp-color-family: tints one accent color into VitePress's 1/2/3/soft tiers.
+// - -1: raw accent, unchanged
+// - -2 / -3: blended toward neutrals (foreground / shade) in oklab
+// - -soft: blended toward transparent in srgb
 @mixin vp-color-family($name, $color) {
   --vp-c-#{$name}-1: #{$color};
   --vp-c-#{$name}-2: color-mix(
@@ -13,6 +17,16 @@
   );
   --vp-c-#{$name}-3: color-mix(in oklab, #{$color} 90%, var(--dracula-shade));
   --vp-c-#{$name}-soft: color-mix(in srgb, #{$color} 14%, transparent);
+}
+
+// vp-tint-tiers: interpolates 3 tiers between two fixed palette anchors.
+// - for families with only two official tones (text, gray)
+// - the middle tier is a design liberty, not a spec color
+// - always oklab: both ends are solid colors, no transparent involved
+@mixin vp-tint-tiers($name, $from, $to, $mid-ratio: 75%) {
+  --vp-c-#{$name}-1: #{$from};
+  --vp-c-#{$name}-2: color-mix(in oklab, #{$from} #{$mid-ratio}, #{$to});
+  --vp-c-#{$name}-3: #{$to};
 }
 
 :root,
@@ -33,13 +47,18 @@
   --vp-c-divider: var(--dracula-selection);
   --vp-c-gutter: var(--dracula-selection);
 
-  --vp-c-text-1: var(--dracula-foreground);
-  --vp-c-text-2: var(--dracula-foreground);
-  --vp-c-text-3: var(--dracula-current-line);
+  @include vp-tint-tiers(
+    "text",
+    var(--dracula-foreground),
+    var(--dracula-comment)
+  );
 
-  --vp-c-gray-1: var(--dracula-selection);
-  --vp-c-gray-2: var(--dracula-selection);
-  --vp-c-gray-3: var(--dracula-bg);
+  @include vp-tint-tiers(
+    "gray",
+    var(--dracula-selection),
+    var(--dracula-bg),
+    65%
+  );
   --vp-c-gray-soft: color-mix(
     in srgb,
     var(--dracula-selection) 14%,
@@ -47,7 +66,6 @@
   );
 
   // `indigo` has no true match in Dracula/Alucard, so it stands in on cyan —
-  // kept from the original file, not a side effect of the mixin.
   @include vp-color-family("indigo", var(--dracula-cyan));
   @include vp-color-family("purple", var(--dracula-purple));
   @include vp-color-family("green", var(--dracula-green));
@@ -104,7 +122,6 @@
 }
 
 /* Content and home styles aligned with the Obsidian Dracula theme. */
-
 h1 {
   color: var(--dracula-purple);
 }
