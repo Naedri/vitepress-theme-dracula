@@ -11,11 +11,11 @@ hero:
     alt: Dracula Icon
   actions:
     - theme: brand
-      text: View on GitHub
-      link: https://github.com/Naedri/vitepress-theme-dracula
-    - theme: alt
       text: Markdown demo
       link: /markdown
+    - theme: brand
+      text: Color Palette
+      link: /color-palette
 
 features:
   - title: Dracula
